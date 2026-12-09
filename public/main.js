@@ -88,36 +88,22 @@ const ExpectedWords = {
 });
 
 
-// Import Firebase modules
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {
-  getDatabase,
-  ref,
-  set,
-  get,
-  update,
-  onValue
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
-// Firebase configuration
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyC4o7uIHSqRChe0k5LZOfnFDCr-vBWoqvY",
-  authDomain: "speechster-1000.firebaseapp.com",
-  databaseURL: "https://speechster-1000-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "speechster-1000",
-  storageBucket: "speechster-1000.firebasestorage.app",
-  messagingSenderId: "543492593404",
-  appId: "1:543492593404:web:df0f06a3db1af716626979",
-  measurementId: "G-RM7GFYFZB9"
+  apiKey: "AIzaSyBzJNVVD4h6Yrc8eJVkCLnEN3Tm3XtJyj4",
+  authDomain: "speechster-db-server.firebaseapp.com",
+  projectId: "speechster-db-server",
+  storageBucket: "speechster-db-server.firebasestorage.app",
+  messagingSenderId: "987100037484",
+  appId: "1:987100037484:web:2ba32cb5fd174b22ccb349",
+  measurementId: "G-MYS81VN903"
 };
 
 // Initialize Firebase
