@@ -88,17 +88,31 @@ const ExpectedWords = {
 });
 
 
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  set,
+  get,
+  update,
+  onValue,
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js"
+;
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBzJNVVD4h6Yrc8eJVkCLnEN3Tm3XtJyj4",
   authDomain: "speechster-db-server.firebaseapp.com",
+  databaseURL: "https://speechster-db-server-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "speechster-db-server",
   storageBucket: "speechster-db-server.firebasestorage.app",
   messagingSenderId: "987100037484",
@@ -438,7 +452,6 @@ async function saveDBData(mode) {
 
       await writeToDB(path, payload);
       triggerToast("SESSION_SAVED")
-      triggerToast("SESSION_SAVED")
 
   } catch (error) {
       console.error("Failed to save data:", error);
@@ -480,7 +493,6 @@ async function handleLogin(email, password) {
   try {
     const { signInWithEmailAndPassword } = window.firebaseModules;
     await signInWithEmailAndPassword(window.firebaseAuth, email, password);
-    triggerToast("LOGIN_SUCCESS")
     triggerToast("LOGIN_SUCCESS")
     console.log("Logged in as", email)
     return true;
@@ -530,8 +542,8 @@ async function handleRegistration(username, email, password, designation) {
     }
 
     await handleLogin(email, password);
-    showToast('success','Registration successful! Redirecting...');
-    // showMessage(elements.registerMessage, 'Registration successful! Redirecting...', false);
+    // showToast('success','Registration successful! Redirecting...');
+    // // showMessage(elements.registerMessage, 'Registration successful! Redirecting...', false);
 
 
     return true;
@@ -842,7 +854,7 @@ function initApp() {
       }
 
       if (!userData) {
-        navigateToScreen('no-user-found-screen');
+        navigateToScreen('no-user-screen');
       }
 
     } else {
@@ -960,21 +972,6 @@ function triggerToast(eventKey) {
   }
   showToast(t.type, t.body, t.title);
 }
-
-
-/**
- * Fires a pre-mapped toast event.
- * Example: triggerToast("BLE_CONNECTED");
- */
-function triggerToast(eventKey) {
-  const t = ToastEvents[eventKey];
-  if (!t) {
-    console.warn(`⚠️ Unknown toast event: ${eventKey}`);
-    return;
-  }
-  showToast(t.type, t.body, t.title);
-}
-
 
 // -----------------
 // Background Sound
@@ -1275,9 +1272,7 @@ function handleNotification(event) {
 
     if (msg.wifi && msg.wifi === "connected") {
       triggerToast("BLE_CONNECTED");
-      triggerToast("BLE_CONNECTED");
     } else if (msg.wifi && msg.wifi === "failed") {
-      triggerToast("WIFI_FAIL")
       triggerToast("WIFI_FAIL")
     }
 

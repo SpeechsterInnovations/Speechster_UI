@@ -43,7 +43,7 @@ npx esbuild server.js \
 
 # 2 Package into standalone binaries (Linux/Win/macOS)
 echo "▶ Creating binaries with pkg..."
-pkg dist/backend.cjs \
+npx pkg dist/backend.cjs \
   --targets node18-linux-x64,node18-win-x64,node18-macos-x64 \
   --output speechsterUI
 
